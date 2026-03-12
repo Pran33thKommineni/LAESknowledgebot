@@ -9,7 +9,7 @@ A small full-stack app that lets you ask questions about your LAES enhanced tech
 - **Storage**: SQLite database (`better-sqlite3`) storing documents, text chunks, and embeddings.
 - **Integrations**:
   - Local filesystem sync (pointing at a folder that can be synced from OneDrive).
-  - Groq (OpenAI-compatible API) for embeddings and question answering.
+  - Cohere for embeddings; Groq for chat/QA.
 
 ## Setup
 

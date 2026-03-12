@@ -7,7 +7,7 @@ import { extractTextFromBuffer, chunkText } from "./textExtraction";
 import { generateEmbeddingsForDocument } from "./embeddingService";
 
 export class SyncService {
-  async syncOnce(): Promise<{ documentsSynced: number }> {
+  async indexLocalFolder(): Promise<{ documentsSynced: number }> {
     if (!config.localLaesFolder) {
       throw new Error(
         "LOCAL_LAES_FOLDER is not configured. Set it in backend/.env to a local folder synced from OneDrive.",
@@ -33,6 +33,11 @@ export class SyncService {
     return { documentsSynced: count };
   }
 
+  async syncOnce(): Promise<{ documentsSynced: number }> {
+    // Backward-compatible alias for older callers.
+    return this.indexLocalFolder();
+  }
+
   private walkFolder(root: string): string[] {
     const results: string[] = [];
 
@@ -51,7 +56,7 @@ export class SyncService {
 
   private isSupportedFile(filePath: string): boolean {
     const lower = filePath.toLowerCase();
-    return [".pdf", ".docx", ".pptx", ".txt", ".md"].some((ext) => lower.endsWith(ext));
+    return [".pdf", ".docx", ".txt", ".md"].some((ext) => lower.endsWith(ext));
   }
 
   private async ingestLocalFile(fullPath: string, relativePath: string): Promise<void> {
@@ -72,7 +77,7 @@ export class SyncService {
     }
 
     const buffer = fs.readFileSync(fullPath);
-    const text = extractTextFromBuffer(buffer);
+    const text = await extractTextFromBuffer(buffer, fullPath);
     const { chunks } = chunkText(text);
 
     const docId = existing?.id ?? randomUUID();
@@ -100,10 +105,10 @@ export class SyncService {
         size,
       });
 
-      db.prepare("DELETE FROM chunks WHERE document_id = ?").run(docId);
       db.prepare(
         "DELETE FROM embeddings WHERE chunk_id IN (SELECT id FROM chunks WHERE document_id = ?)",
       ).run(docId);
+      db.prepare("DELETE FROM chunks WHERE document_id = ?").run(docId);
 
       const insertChunk = db.prepare(
         `INSERT INTO chunks (id, document_id, chunk_index, text, location)

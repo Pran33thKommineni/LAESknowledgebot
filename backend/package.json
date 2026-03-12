@@ -23,12 +23,14 @@
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
     "isomorphic-fetch": "^3.0.0",
+    "mammoth": "^1.11.0",
     "msal-node": "^0.0.1-security",
-    "openai": "^4.104.0",
+    "pdf-parse": "^2.4.5",
     "ts-node-dev": "^2.0.0",
     "typescript": "^5.9.3"
   },
   "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
     "@types/cors": "^2.8.19"
   }
 }

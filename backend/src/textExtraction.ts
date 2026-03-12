@@ -1,10 +1,19 @@
-// Minimal text extraction stub. For a real deployment you can plug in
-// PDF/DOCX/PPTX parsers. For now, treat all files as UTF-8 text where possible.
+import path from "path";
+import mammoth from "mammoth";
+const pdfParse = require("pdf-parse");
 
-export function extractTextFromBuffer(buffer: Buffer): string {
+export async function extractTextFromBuffer(buffer: Buffer, filePath: string): Promise<string> {
+  const ext = path.extname(filePath).toLowerCase();
   try {
-    const text = buffer.toString("utf8");
-    return text;
+    if (ext === ".docx") {
+      const result = await mammoth.extractRawText({ buffer });
+      return String(result.value || "");
+    }
+    if (ext === ".pdf") {
+      const result = await pdfParse(buffer);
+      return String((result as { text?: unknown }).text ?? "");
+    }
+    return String(buffer.toString("utf8"));
   } catch {
     return "";
   }

@@ -74,7 +74,7 @@ def embed_texts(client: openai.OpenAI, texts: List[str]) -> List[List[float]]:
   if not texts:
     return []
   resp = client.embeddings.create(
-    model="nomic-embed-text-v1.5",
+    model="nomic-embed-text-v1_5",
     input=texts,
   )
   return [item.embedding for item in resp.data]

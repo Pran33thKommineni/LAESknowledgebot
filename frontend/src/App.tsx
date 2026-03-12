@@ -1,4 +1,5 @@
-import { FormEvent, useState } from "react";
+import { useState } from "react";
+import type { FormEvent } from "react";
 import "./App.css";
 
 interface AnswerSource {
@@ -20,16 +21,50 @@ interface Message {
   answer?: Answer;
 }
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:4000";
+// In dev, use same origin so Vite proxy forwards /api and /admin to the backend
+const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "";
+
+function renderStyledAnswer(content: string) {
+  const lines = content
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  return lines.map((line, idx) => {
+    if (/^\d+\.\s+/.test(line)) {
+      return (
+        <p key={`line-${idx}`} className="answer-step">
+          {line}
+        </p>
+      );
+    }
+    if (/^[-*•]\s+/.test(line)) {
+      return (
+        <p key={`line-${idx}`} className="answer-bullet">
+          {line.replace(/^[-*•]\s+/, "")}
+        </p>
+      );
+    }
+    if (line.endsWith(":") && line.length < 40) {
+      return (
+        <p key={`line-${idx}`} className="answer-section-title">
+          {line}
+        </p>
+      );
+    }
+    return (
+      <p key={`line-${idx}`} className="answer-paragraph">
+        {line}
+      </p>
+    );
+  });
+}
 
 function App() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [syncStatus, setSyncStatus] = useState<string | null>(null);
-  const [syncLoading, setSyncLoading] = useState(false);
-
   const submitQuestion = async (e: FormEvent) => {
     e.preventDefault();
     const trimmed = question.trim();
@@ -76,39 +111,14 @@ function App() {
     }
   };
 
-  const triggerSync = async () => {
-    setSyncLoading(true);
-    setSyncStatus(null);
-    try {
-      const res = await fetch(`${API_BASE}/admin/sync`, {
-        method: "POST",
-      });
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error(body.error || "Sync failed");
-      }
-      setSyncStatus(`Synced ${body.documentsSynced ?? 0} documents.`);
-    } catch (err: any) {
-      setSyncStatus(`Sync error: ${err.message ?? "Unknown error"}`);
-    } finally {
-      setSyncLoading(false);
-    }
-  };
-
   return (
     <div className="app-root">
       <header className="app-header">
         <div>
-          <h1>LAES Knowledge Bot</h1>
+          <h1>Expressive Technology Studios (ETS) Bot</h1>
           <p className="subtitle">
-            Ask questions about your LAES enhanced technical studio materials without digging through OneDrive.
+            Ask about ETS procedures, equipment checkout, lab guides, BARCO projector, editing bays, and studio docs. Answers come from the project folder.
           </p>
-        </div>
-        <div className="admin-controls">
-          <button type="button" onClick={triggerSync} disabled={syncLoading}>
-            {syncLoading ? "Syncing…" : "Sync OneDrive"}
-          </button>
-          {syncStatus && <span className="sync-status">{syncStatus}</span>}
         </div>
       </header>
 
@@ -118,30 +128,22 @@ function App() {
             <div className="empty-state">
               <h2>Try asking:</h2>
               <ul>
-                <li>“What are the key requirements for the current LAES technical studio project?”</li>
-                <li>“Summarize the latest assignment instructions.”</li>
-                <li>“What readings are suggested for week 2?”</li>
+                <li>How do I check out or check in equipment in Asset Tiger?</li>
+                <li>What are the lab manager check-out and check-in procedures?</li>
+                <li>How do I use or power the BARCO projector?</li>
+                <li>How do I record audio in ETS or use the spatial audio editing bay?</li>
+                <li>What is the procedure for studio space rental or visiting groups?</li>
+                <li>How do I use DaVinci Resolve or prepare media for the BARCO?</li>
               </ul>
             </div>
           )}
           {messages.map((m) => (
             <div key={m.id} className={`message ${m.role}`}>
-              <div className="message-role">{m.role === "user" ? "You" : "Bot"}</div>
-              <div className="message-content">{m.content}</div>
-              {m.role === "assistant" && m.answer && m.answer.sources.length > 0 && (
-                <div className="sources">
-                  <div className="sources-title">Sources</div>
-                  <ul>
-                    {m.answer.sources.map((s, idx) => (
-                      <li key={`${m.id}-${idx}`}>
-                        <a href={s.webUrl} target="_blank" rel="noreferrer">
-                          {s.documentName}
-                        </a>
-                        <div className="source-snippet">{s.snippet.slice(0, 220)}{s.snippet.length > 220 ? "…" : ""}</div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              <div className="message-role">{m.role === "user" ? "You" : "LAES-KB"}</div>
+              {m.role === "assistant" ? (
+                <div className="answer-panel">{renderStyledAnswer(m.content)}</div>
+              ) : (
+                <div className="message-content">{m.content}</div>
               )}
             </div>
           ))}
@@ -152,7 +154,7 @@ function App() {
             <textarea
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
-              placeholder="Ask a question about your LAES technical studio materials…"
+              placeholder="Ask about ETS procedures, equipment, lab guides, or studio docs…"
               rows={3}
             />
             <div className="form-footer">
