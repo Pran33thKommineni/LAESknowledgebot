@@ -134,6 +134,7 @@ function cosineSimilarity(a: Vector, b: Vector): number {
 export async function semanticSearch(
   query: string,
   topK = 8,
+  minSimilarity = 0,
 ): Promise<(AnswerSource & { chunkText: string })[]> {
   const queryEmbedding = await embedText(query, true);
 
@@ -169,7 +170,10 @@ export async function semanticSearch(
 
   const unique: (AnswerSource & { chunkText: string })[] = [];
   const seen = new Set<string>();
-  for (const { row } of scored) {
+  for (const { score, row } of scored) {
+    if (minSimilarity > 0 && score < minSimilarity) {
+      continue;
+    }
     const key = `${row.web_url}::${row.chunk_text}`;
     if (seen.has(key)) continue;
     seen.add(key);

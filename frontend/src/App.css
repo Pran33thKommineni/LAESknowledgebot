@@ -74,6 +74,40 @@
   margin: 0.25rem 0 0;
 }
 
+.suggestion-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.5rem 0 0;
+}
+
+.suggestion-list li {
+  margin-bottom: 0.45rem;
+}
+
+.suggestion-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: "Courier New", monospace;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  padding: 0.45rem 0.55rem;
+  border: 2px solid #111;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #111;
+}
+
+.suggestion-btn:hover:not(:disabled) {
+  background: #e9e4ff;
+}
+
+.suggestion-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .message {
   padding: 0.6rem 0.7rem;
   border: 3px solid #111;
@@ -151,6 +185,52 @@
   font-weight: 900;
   letter-spacing: 0.05em;
   text-transform: uppercase;
+}
+
+.sources-panel {
+  margin-top: 0.65rem;
+  border: 3px solid #111;
+  background: #fff;
+  padding: 0.65rem 0.75rem;
+}
+
+.sources-title {
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.45rem;
+}
+
+.sources-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-family: "Courier New", monospace;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.sources-list li {
+  margin-bottom: 0.55rem;
+}
+
+.source-name {
+  font-weight: 700;
+}
+
+.source-path {
+  font-size: 0.76rem;
+  color: #374151;
+  word-break: break-all;
+  margin: 0.15rem 0;
+}
+
+.source-snippet {
+  margin: 0.35rem 0 0;
+  padding: 0.35rem 0.45rem;
+  border-left: 3px solid #6d28d9;
+  background: #f3f0ff;
+  font-size: 0.78rem;
 }
 
 .input-panel {

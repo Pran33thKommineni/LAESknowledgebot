@@ -60,15 +60,29 @@ function renderStyledAnswer(content: string) {
   });
 }
 
+const SUGGESTED_QUESTIONS = [
+  "How do I check out or check in equipment in Asset Tiger?",
+  "What are the lab manager check-out and check-in procedures?",
+  "How do I use or power the BARCO projector?",
+  "How do I record audio in ETS or use the spatial audio editing bay?",
+  "What is the procedure for studio space rental or visiting groups?",
+  "How do I use DaVinci Resolve or prepare media for the BARCO?",
+];
+
+function truncateSnippet(text: string, maxLen = 220): string {
+  const t = text.replace(/\s+/g, " ").trim();
+  if (t.length <= maxLen) return t;
+  return `${t.slice(0, maxLen)}…`;
+}
+
 function App() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const submitQuestion = async (e: FormEvent) => {
-    e.preventDefault();
-    const trimmed = question.trim();
-    if (!trimmed) return;
+
+  const runAsk = async (trimmed: string) => {
+    if (!trimmed || loading) return;
 
     setError(null);
     setLoading(true);
@@ -79,7 +93,6 @@ function App() {
       content: trimmed,
     };
     setMessages((prev) => [...prev, userMessage]);
-    setQuestion("");
 
     try {
       const res = await fetch(`${API_BASE}/api/ask`, {
@@ -92,7 +105,7 @@ function App() {
 
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        throw new Error(body.error || "Request failed");
+        throw new Error((body as { error?: string }).error || "Request failed");
       }
 
       const answer = (await res.json()) as Answer;
@@ -104,11 +117,20 @@ function App() {
         answer,
       };
       setMessages((prev) => [...prev, assistantMessage]);
-    } catch (err: any) {
-      setError(err.message ?? "Something went wrong");
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Something went wrong";
+      setError(message);
     } finally {
       setLoading(false);
     }
+  };
+
+  const submitQuestion = (e: FormEvent) => {
+    e.preventDefault();
+    const trimmed = question.trim();
+    if (!trimmed) return;
+    setQuestion("");
+    void runAsk(trimmed);
   };
 
   return (
@@ -127,13 +149,19 @@ function App() {
           {messages.length === 0 && (
             <div className="empty-state">
               <h2>Try asking:</h2>
-              <ul>
-                <li>How do I check out or check in equipment in Asset Tiger?</li>
-                <li>What are the lab manager check-out and check-in procedures?</li>
-                <li>How do I use or power the BARCO projector?</li>
-                <li>How do I record audio in ETS or use the spatial audio editing bay?</li>
-                <li>What is the procedure for studio space rental or visiting groups?</li>
-                <li>How do I use DaVinci Resolve or prepare media for the BARCO?</li>
+              <ul className="suggestion-list">
+                {SUGGESTED_QUESTIONS.map((s) => (
+                  <li key={s}>
+                    <button
+                      type="button"
+                      className="suggestion-btn"
+                      disabled={loading}
+                      onClick={() => void runAsk(s)}
+                    >
+                      {s}
+                    </button>
+                  </li>
+                ))}
               </ul>
             </div>
           )}
@@ -141,7 +169,27 @@ function App() {
             <div key={m.id} className={`message ${m.role}`}>
               <div className="message-role">{m.role === "user" ? "You" : "LAES-KB"}</div>
               {m.role === "assistant" ? (
-                <div className="answer-panel">{renderStyledAnswer(m.content)}</div>
+                <>
+                  <div className="answer-panel">{renderStyledAnswer(m.content)}</div>
+                  {m.answer && m.answer.sources.length > 0 && (
+                    <div className="sources-panel" aria-label="Sources used">
+                      <div className="sources-title">Sources</div>
+                      <ol className="sources-list">
+                        {m.answer.sources.map((src, idx) => (
+                          <li key={`${src.documentId}-${idx}`}>
+                            <div className="source-name">{src.documentName}</div>
+                            <div className="source-path" title={src.webUrl}>
+                              {src.webUrl}
+                            </div>
+                            <blockquote className="source-snippet">
+                              {truncateSnippet(src.snippet)}
+                            </blockquote>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
+                </>
               ) : (
                 <div className="message-content">{m.content}</div>
               )}

@@ -48,6 +48,13 @@ export const config = {
     return path.join(projectRoot, "LAES FOLDER");
   })(),
   dbPath: (process.env.DB_PATH || "data/laes-knowledge.db").trim(),
+  /** If > 0, retrieval drops chunks below this cosine similarity (reduces irrelevant context). */
+  minRetrievalSimilarity: (() => {
+    const raw = (process.env.MIN_RETRIEVAL_SIMILARITY || "").trim();
+    if (!raw) return 0;
+    const n = Number(raw);
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  })(),
 };
 
 if (!config.cohereApiKey) {

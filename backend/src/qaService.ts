@@ -3,7 +3,21 @@ import { Answer } from "./types";
 import { semanticSearch } from "./embeddingService";
 
 export async function answerQuestion(question: string): Promise<Answer> {
-  const matches = await semanticSearch(question, 4);
+  const matches = await semanticSearch(
+    question,
+    4,
+    config.minRetrievalSimilarity,
+  );
+
+  if (matches.length === 0) {
+    return {
+      text:
+        "I do not have any indexed ETS documents that match this question yet, or nothing in the index scored high enough to trust. " +
+        "Confirm that `LOCAL_LAES_FOLDER` points at your synced project folder, run a reindex (`POST /admin/reindex`), and try again. " +
+        "If the topic is safety-critical (Genie Scissor Lift, Motion Capture, F.R.I.D.A, Theatrical Lighting, BARCO rigging/power), check with studio staff before acting.",
+      sources: [],
+    };
+  }
 
   const contextBlocks = matches
     .map(
@@ -23,7 +37,8 @@ export async function answerQuestion(question: string): Promise<Answer> {
     "Do not exceed 140 words unless the user explicitly asks for a full walkthrough. " +
     "Avoid repeating the same source information. " +
     "Cite which document or procedure you used. " +
-    "If the provided sources do not contain the answer, say you do not know rather than guessing.";
+    "If the provided sources do not contain the answer, say you do not know rather than guessing. " +
+    "For Genie Scissor Lift, Motion Capture, F.R.I.D.A, Theatrical Lighting System, or BARCO projector work: remind the user to follow studio safety rules, use certified/authorized workflows where required, and escalate to staff when unsure.";
 
   const userPrompt = `Question:\n${question}\n\nSources (ETS documents):\n${contextBlocks}\n\nAnswer based only on these sources. Be specific and mention document names when relevant.`;
 
