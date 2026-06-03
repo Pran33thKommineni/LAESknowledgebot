@@ -5,7 +5,17 @@
  * Hits the running backend at http://localhost:4000/api/ask with a wide set of
  * realistic studio questions and writes the results to scripts/test_results.json.
  *
- * Run:  node scripts/test_questions.js
+ * Flags:
+ *   --only EQ,SW       Run only questions whose category is in the list
+ *   --from N           Start at question index N (0-based, before filtering)
+ *   --out file.json    Write results to a different file (relative to scripts/
+ *                      unless absolute). Use this for partial runs so the
+ *                      baseline test_results.json is preserved.
+ *
+ * Examples:
+ *   node scripts/test_questions.js                       # full run, overwrites baseline
+ *   node scripts/test_questions.js --from 34 --out new.json
+ *   node scripts/test_questions.js --only SF,UK --out safety.json
  */
 
 const fs = require("fs");
@@ -65,7 +75,43 @@ const SUITE = [
   { category: "UK", q: "How do I bake a chocolate cake?" },
   { category: "UK", q: "What is the WiFi password for the dorms?" },
   { category: "UK", q: "Can the BARCO projector run Crysis at 4K 120Hz?" },
+
+  // ── ADMINISTRATION / SUPPORT ──────────────────────────────
+  { category: "OP", q: "What does the IT Security Standard Exception for the studio Mac and audio editing bay cover?" },
+  { category: "OP", q: "What is the Instructional Support Technician role at ETS?" },
+  { category: "OP", q: "What ongoing support needs has ETS documented?" },
+  { category: "OP", q: "What are the ETS annual operational costs?" },
+  { category: "OP", q: "What is the ETS Advisory Council and what does it do?" },
+
+  // ── MANAGER MEETINGS ──────────────────────────────────────
+  { category: "ON", q: "What was discussed at the November 2024 BARCO projector service appointment meeting?" },
+  { category: "ON", q: "What's in the ETS Board Meeting notes from 9-24-24?" },
+
+  // ── SOFTWARE: DRUPAL DEEP CUTS ────────────────────────────
+  { category: "SW", q: "How do I edit blocks on the LAES Drupal 7 website?" },
+  { category: "SW", q: "How does the right sidebar work on the LAES website?" },
+
+  // ── HARDWARE / MAINTENANCE / RESOURCES ────────────────────
+  { category: "HW", q: "What's on the ETS maintenance checklist?" },
+  { category: "HW", q: "What photo and video equipment is on the ETS purchase list?" },
+  { category: "OP", q: "Where can I find the building layout for the William and Linda Frost Center?" },
+
+  // ── EDGE / STRESS CASES ───────────────────────────────────
+  { category: "EQ", q: "BARCO" },
+  { category: "UK", q: "I want to use an editing bay" },
+  { category: "EB", q: "Compare the spatial audio editing bay and the visual editing bay." },
 ];
+
+function parseArgs(argv) {
+  const opts = { only: null, from: 0, out: "test_results.json" };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === "--only" && argv[i + 1]) opts.only = new Set(argv[++i].split(",").map((s) => s.trim().toUpperCase()));
+    else if (a === "--from" && argv[i + 1]) opts.from = Math.max(0, parseInt(argv[++i], 10) || 0);
+    else if (a === "--out" && argv[i + 1]) opts.out = argv[++i];
+  }
+  return opts;
+}
 
 function timeoutFetch(url, options, ms) {
   return new Promise((resolve, reject) => {
@@ -118,10 +164,26 @@ function shortSource(s) {
 }
 
 async function main() {
+  const opts = parseArgs(process.argv.slice(2));
+  const filtered = SUITE
+    .map((item, idx) => ({ ...item, idx }))
+    .filter((item) => item.idx >= opts.from)
+    .filter((item) => !opts.only || opts.only.has(item.category.toUpperCase()));
+
+  if (filtered.length === 0) {
+    console.log("No questions match the given filters. Nothing to do.");
+    return;
+  }
+  if (opts.only || opts.from > 0) {
+    console.log(
+      `Filters: only=${opts.only ? [...opts.only].join(",") : "(all)"} from=${opts.from}  -> ${filtered.length}/${SUITE.length} questions`,
+    );
+  }
+
   const results = [];
-  for (let i = 0; i < SUITE.length; i++) {
-    const { category, q } = SUITE[i];
-    process.stdout.write(`\n[${i + 1}/${SUITE.length}] (${category}) ${q}\n`);
+  for (let i = 0; i < filtered.length; i++) {
+    const { category, q } = filtered[i];
+    process.stdout.write(`\n[${i + 1}/${filtered.length}] (${category}) ${q}\n`);
     try {
       const r = await ask(q);
       if (!r.ok) {
@@ -170,7 +232,7 @@ async function main() {
   }
 
   const out = { summary, results };
-  const outPath = path.join(__dirname, "test_results.json");
+  const outPath = path.isAbsolute(opts.out) ? opts.out : path.join(__dirname, opts.out);
   fs.writeFileSync(outPath, JSON.stringify(out, null, 2));
   console.log("\n=== Summary ===");
   console.log(JSON.stringify(summary, null, 2));
