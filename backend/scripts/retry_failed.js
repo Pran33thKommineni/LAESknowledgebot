@@ -50,6 +50,21 @@ async function ask(question, attempt = 1) {
     await new Promise((r) => setTimeout(r, 15_000));
   }
   data.summary.failures = data.results.filter((r) => !r.ok).length;
+  const byCategory = {};
+  for (const r of data.results) {
+    const k = r.category;
+    byCategory[k] = byCategory[k] || { total: 0, ok: 0, failures: 0 };
+    byCategory[k].total += 1;
+    if (r.ok) byCategory[k].ok += 1;
+    else byCategory[k].failures += 1;
+  }
+  data.summary.byCategory = byCategory;
+  const okResults = data.results.filter((r) => r.ok);
+  if (okResults.length) {
+    data.summary.avgMs = Math.round(
+      okResults.reduce((a, b) => a + (b.ms || 0), 0) / okResults.length,
+    );
+  }
   fs.writeFileSync(inPath, JSON.stringify(data, null, 2));
   console.log(`Done. Failures now: ${data.summary.failures}`);
 })();

@@ -4,7 +4,7 @@
     "when": "2026-06-02T23:40:41.016Z",
     "total": 34,
     "failures": 0,
-    "avgMs": 1284,
+    "avgMs": 1295,
     "byCategory": {
       "EQ": {
         "total": 5,
@@ -18,13 +18,13 @@
       },
       "SW": {
         "total": 4,
-        "ok": 3,
-        "failures": 1
+        "ok": 4,
+        "failures": 0
       },
       "SF": {
         "total": 3,
-        "ok": 1,
-        "failures": 2
+        "ok": 3,
+        "failures": 0
       },
       "RN": {
         "total": 3,
@@ -33,13 +33,13 @@
       },
       "OP": {
         "total": 8,
-        "ok": 7,
-        "failures": 1
+        "ok": 8,
+        "failures": 0
       },
       "ON": {
         "total": 3,
-        "ok": 2,
-        "failures": 1
+        "ok": 3,
+        "failures": 0
       },
       "HW": {
         "total": 1,
