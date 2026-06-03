@@ -1,0 +1,908 @@
+{
+  "summary": {
+    "base": "http://localhost:4000",
+    "when": "2026-06-02T23:40:41.016Z",
+    "total": 34,
+    "failures": 0,
+    "avgMs": 1284,
+    "byCategory": {
+      "EQ": {
+        "total": 5,
+        "ok": 5,
+        "failures": 0
+      },
+      "EB": {
+        "total": 4,
+        "ok": 4,
+        "failures": 0
+      },
+      "SW": {
+        "total": 4,
+        "ok": 3,
+        "failures": 1
+      },
+      "SF": {
+        "total": 3,
+        "ok": 1,
+        "failures": 2
+      },
+      "RN": {
+        "total": 3,
+        "ok": 3,
+        "failures": 0
+      },
+      "OP": {
+        "total": 8,
+        "ok": 7,
+        "failures": 1
+      },
+      "ON": {
+        "total": 3,
+        "ok": 2,
+        "failures": 1
+      },
+      "HW": {
+        "total": 1,
+        "ok": 1,
+        "failures": 0
+      },
+      "UK": {
+        "total": 3,
+        "ok": 3,
+        "failures": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "category": "EQ",
+      "question": "How do I prepare media for the BARCO projector?",
+      "ok": true,
+      "ms": 1569,
+      "answer": "1. Quick answer: To prepare media for the BARCO projector, first ensure the power is off, then log in to the Dolby IMS 3000 interface and shutdown the projector.\n\nSteps:\n* Power off the BARCO by opening the Dolby IMS 3000 interface application, clicking \"logout>shutdown\", and waiting for the 6 lights on the BARCO to turn off.\n* Ensure the projector room is safe to enter, follow studio safety guidelines, and use protective gear like gloves when cleaning the filters.\n* Follow the steps in the document \"112224 Meeting and BARCO Projector Service Appnt.docx\" for filter cleaning and maintenance procedures.\n\nNote: Use the Dolby IMS 3000 interface to manage BARCO projector settings.",
+      "sources": [
+        {
+          "documentName": "112224 Meeting and BARCO Projector Service Appnt.docx",
+          "snippetHead": "ck and then clean the filters or just clear. Log any clearing of maintenance notifications or completed maintenance in a"
+        },
+        {
+          "documentName": "112224 Meeting and BARCO Projector Service Appnt.docx",
+          "snippetHead": "t's an exothermic reaction- the water will get warm, should not get hot Use Paint brush to brush over screens softly on "
+        },
+        {
+          "documentName": "Summer 2025 ETS Manager To-Do List.docx",
+          "snippetHead": "ance every 30 days (Alessandra) Document issues that were fixed this year (Alessandra) Document regular Maintenace from "
+        },
+        {
+          "documentName": "112224 Meeting and BARCO Projector Service Appnt.docx",
+          "snippetHead": "fication Red - don't run, there's a big problem Powering Off the BARCO Open the Dolby IMS 3000 interface application Cli"
+        }
+      ]
+    },
+    {
+      "category": "EQ",
+      "question": "What gimbal pieces does ETS have and what are they used for?",
+      "ok": true,
+      "ms": 2358,
+      "answer": "1. I do not know what gimbal pieces ETS has. \n\n2. To determine the specific gimbal pieces, we would need to review the equipment inventory or check with ETS staff, as there is no mention of gimbals in the provided documents.\n\n3. Safety note: If unsure about any equipment, follow studio safety rules and escalates to staff (Source 4 - Responsible Use Agreement.docx).\n\nTo clarify, confirm the following documents do not cover gimbals:\n\n- Source 1: ETS Support Needs.docx \n- Source 2: ETS Support Needs.docx \n- Source 3: ETS Support Needs.docx \n- Source 4: Responsible Use Agreement.docx \n\nPlease provide more information or check the asset tiger inventory for details about ETS equipment.",
+      "sources": [
+        {
+          "documentName": "ETS Support Needs.docx",
+          "snippetHead": "ment systems are custom built to best adapt to local production needs, which the ETS will also require as the use of thi"
+        },
+        {
+          "documentName": "ETS Support Needs.docx",
+          "snippetHead": "scope of the ETS will always exceed the technical and professional skill set of any single support staff member. To keep"
+        },
+        {
+          "documentName": "ETS Support Needs.docx",
+          "snippetHead": "llaborations Maintain a lively and informative connection with studio support networks in CA for the cinema, theatre, mu"
+        },
+        {
+          "documentName": "Responsible Use Agreement.docx",
+          "snippetHead": " Tech Equipment Responsible Use Agreement RELEASE OF LIABILITY, PROMISE NOT TO SUE, ASSUMPTION OF RISK, AND AGREEMENT TO"
+        }
+      ]
+    },
+    {
+      "category": "EQ",
+      "question": "What do I need to know before operating the Genie scissor lift?",
+      "ok": true,
+      "ms": 1468,
+      "answer": "1. Before operating the Genie scissor lift, you need to ensure you have received proper training and follow studio safety rules, such as inspecting the lift before use and using it in a well-lit area (/Users/pranjeet/AIInt/LAES FOLDER/Administration/ETS Support Needs.docx).\n\n2. Steps:\n * Check the Maintenance schedule for the Genie Scissor Lift in the ETS Manager To-Do List (/Users/pranjeet/AIInt/LAES FOLDER/General/Notes/Summer 2025 ETS Manager To-Do List.docx).\n * Refresh training on the scissor lift, as mentioned in the Summer 2025 ETS Manager To-Do List (/Users/pranjeet/AIInt/LAES FOLDER/General/Notes/Summer 2025 ETS Manager To-Do List.docx).\n * Consult the ETS Task Backlog to see if any specific task or guidance is related to the scissor lift (Users/pranjeet/AIInt/LAES FOLDER/General/Notes/ETS Task Backlog.docx).\n\n3. Safety note:\n * Always follow studio safety rules and regulations when operating the Genie scissor lift.\n\n4. To confirm if you have received proper training on the Genie scissor lift, please consult with Alessandra or the ETS staff.",
+      "sources": [
+        {
+          "documentName": "ETS Support Needs.docx",
+          "snippetHead": "ing element system The Genie Scissor Lift and related work-at-height support systems Manage a multimedia equipment check"
+        },
+        {
+          "documentName": "Summer 2025 ETS Manager To-Do List.docx",
+          "snippetHead": "n capture devices to create a motion capture setup Clean whiteboard Scissor Lift (Alessandra) Perform maintenance and re"
+        },
+        {
+          "documentName": "ETS Task Backlog.docx",
+          "snippetHead": "nsult with Julie if this is still needed) Learn and document how presenters can have a dual screen to see presentation n"
+        },
+        {
+          "documentName": "Thursday Febuary 22 Meeting Notes Aidan,Ian,David.docx",
+          "snippetHead": "n of all equipment Fourth Level: Training System for new Lab Managers Waiver including safety guidelines, charges for ac"
+        }
+      ]
+    },
+    {
+      "category": "EQ",
+      "question": "How is the LED Wall installed and designed at ETS?",
+      "ok": true,
+      "ms": 2419,
+      "answer": "1. The LED Wall at ETS is designed and installed by Key Code Media, a qualified integrator. \n\n2. Steps:\n * Determine the primary purpose of the wall (virtual production)\n * Plan for viewing distance, resolution, brightness, and ambient light requirements\n * Decide on mounting, power distribution, LED processing, and control\n * Consider costs, maintenance, calibration, and firmware updates\n * Collaborate with facilities early in the design and installation process (Source 1: The LED Wall Playbook)\n3. Safety note:\n * Draw consistent power and generate some heat \n(Consult the LED Wall Playbook for detailed information and consider the Theatrical Lighting System's Safety requirements, mentioned in Michael's Notes, Source 3)",
+      "sources": [
+        {
+          "documentName": "The LED Wall Playbook- Design & Installation Essentials Notes.docx",
+          "snippetHead": "The LED Wall Playbook: Design & Installation Essentials Notes Info session by Key Code Media Keycode designs, installs, "
+        },
+        {
+          "documentName": "ETS Support Needs.docx",
+          "snippetHead": "llaborations Maintain a lively and informative connection with studio support networks in CA for the cinema, theatre, mu"
+        },
+        {
+          "documentName": "ETS Support Needs.docx",
+          "snippetHead": "ng is a list of needs that will expand the reach of the ETS to industry professionals and bridge the distance between th"
+        },
+        {
+          "documentName": "ETS Support Needs.docx",
+          "snippetHead": "scope of the ETS will always exceed the technical and professional skill set of any single support staff member. To keep"
+        }
+      ]
+    },
+    {
+      "category": "EQ",
+      "question": "Where is the spatial audio editing bay and what is it for?",
+      "ok": true,
+      "ms": 1382,
+      "answer": "The spatial audio editing bay is located at ETS. \n\n1. Quick answer: It is used for producing spatial audio.\n\n2. Steps:\n  - Prepare the studio by turning on the speaker system (Source 1).\n  - Configure your Logic project, including setting the Surround setting to 7.1.4 in the I/O Assignments tab (Sources 2 and 4).\n  - Launch Logic and create a new project with the correct settings, including 7.1.2 as the surround format (Sources 2 and 4).\n  - Add an audio track and configure the I/O Assignments to match the physical speaker positions (Sources 2 and 4).\n  - Verify the setup in the spatial audio basics section (Source 3).\n\n3. Safety note: Ensure proper grounding and use of equipment as per the equipment manuals. If unsure, follow the ETS studio safety guidelines.",
+      "sources": [
+        {
+          "documentName": "Spatial Audio Editing Bay Master Documentation (incomplete).docx",
+          "snippetHead": "Spatial Audio Editing Bay Instructions for Proper and Optimal Usage Preparing the Studio for Use 2 Turning on the Speake"
+        },
+        {
+          "documentName": "Spatial Audio Editing Bay Master Documentation (incomplete).docx",
+          "snippetHead": "our speaker setup in the audio editing bay. Navigate to Logic Pro → Settings → Audio… and select the I/O Assignments tab"
+        },
+        {
+          "documentName": "Spatial Audio Editing Bay Master Documentation (incomplete).docx",
+          "snippetHead": "(namely panning) work differently than they do in stereo. The Spatial Panner The Spatial Panner, accessible by double-cl"
+        },
+        {
+          "documentName": "Spatial Audio Editing Bay Master Documentation (incomplete).docx",
+          "snippetHead": "ollowing procedures will help you properly set up the project for spatial audio work. Step 1 In the window that opens af"
+        }
+      ]
+    },
+    {
+      "category": "EB",
+      "question": "How do I access DaVinci Resolve in the Visual Editing Bay?",
+      "ok": true,
+      "ms": 1001,
+      "answer": "You can access DaVinci Resolve in the Visual Editing Bay using the computer (181-104C) by following these steps:\n\n1. Login to your Cal Poly account\n2. Go to: This PC > Local Disk (C:) > Program Files > Blackmagic Design > DaVinci Resolve\n3. Scroll and find the file named “Resolve” that’s Type is listed as “Application”\n4. Pin the application to your toolbar or desktop for easy access next time\n\nSafety note: None",
+      "sources": [
+        {
+          "documentName": "How to Access DaVinci Resolve.docx",
+          "snippetHead": "How to Access DaVinci Resolve Use this software for video editing, especially for spatial audio (using this software is "
+        },
+        {
+          "documentName": "How to Access DaVinci Resolve.docx",
+          "snippetHead": "How to Access DaVinci Resolve Use this software for video editing, especially for spatial audio (using this software is "
+        },
+        {
+          "documentName": "How to Access DaVinci Resolve.docx",
+          "snippetHead": "How to Access DaVinci Resolve Use this software for video editing, especially for spatial audio (using this software is "
+        },
+        {
+          "documentName": "Preparing Media for BARCO Projector.docx",
+          "snippetHead": "Preparing Media for the ETS Using DaVinci Resolve, DCP-o-matic, and FileZilla to compile, convert, and ingest media into"
+        }
+      ]
+    },
+    {
+      "category": "EB",
+      "question": "How do I put multiple spatial audio tracks on one timeline in DaVinci Resolve?",
+      "ok": true,
+      "ms": 1282,
+      "answer": "1. To add multiple spatial audio tracks on one timeline in DaVinci Resolve, place each audio track as a separate spatial audio track, route them to the same Atmos bus, and then export as one combined spatial bed.\n\nSteps:\n- Place the audio tracks on the timeline as separate spatial audio tracks (DaVinci Resolve Studio/How to Put Multiple Spatial Audio Tracks on One Timeline - DaVinci Resolve.docx).\n- Route both tracks to the same Atmos bus in Fairlight (DaVinci Resolve Studio/How to Put Multiple Spatial Audio Tracks on One Timeline - DaVinci Resolve.docx).\n- Set up the export settings correctly by changing the codec to Linear PCM and Output Track 1 to the timeline track with the spatial audio file (Preparing Media for BARCO Projector.docx).\n\nSafety note: Ensure necessary safety precautions for proper spatial audio processing.\n\nYou confirmed the correct source document: How to Put Multiple Spatial Audio Tracks on One Timeline - DaVinci Resolve.docx.",
+      "sources": [
+        {
+          "documentName": "How to Put Multiple Spatial Audio Tracks on One Timeline - DaVinci Resolve.docx",
+          "snippetHead": "How to Render a Video in DaVinci Resolve with Multiple Spatial Audio Tracks on One Timeline Step 1 — Place your two Atmo"
+        },
+        {
+          "documentName": "How to Put Multiple Spatial Audio Tracks on One Timeline - DaVinci Resolve.docx",
+          "snippetHead": "How to Render a Video in DaVinci Resolve with Multiple Spatial Audio Tracks on One Timeline Step 1 — Place your two Atmo"
+        },
+        {
+          "documentName": "Preparing Media for BARCO Projector.docx",
+          "snippetHead": "Preparing Media for the ETS Using DaVinci Resolve, DCP-o-matic, and FileZilla to compile, convert, and ingest media into"
+        },
+        {
+          "documentName": "How to Access DaVinci Resolve.docx",
+          "snippetHead": "How to Access DaVinci Resolve Use this software for video editing, especially for spatial audio (using this software is "
+        }
+      ]
+    },
+    {
+      "category": "EB",
+      "question": "How do I record audio in the ETS spatial audio editing bay?",
+      "ok": true,
+      "ms": 1224,
+      "answer": "1. To record audio in the ETS spatial audio editing bay, connect the microphone, enable phantom power, log in and open Logic Pro, and start recording. \n\nSteps:\n- Gather equipment (Source 1 - How to Record Audio in ETS.docx).\n- Set up in the audio studio (Source 1 - How to Record Audio in ETS.docx).\n- Connect the microphone and enable phantom power (Source 1 - How to Record Audio in ETS.docx).\n- Log in and open Logic Pro (Source 1 - How to Record Audio in ETS.docx).\n- Start recording (Source 1 - How to Record Audio in ETS.docx).\n\nSafety Note:\nWhen working with the audio equipment, please refer to the ETS Audio Studio Safety Procedures (document not provided) for proper handling.\n\nTo ensure the correct audio setup, refer to \"Preparing the Studio for Use\" and \"Turning on the Speaker System\" in the Spatial Audio Editing Bay Master Documentation (incomplete).docx.",
+      "sources": [
+        {
+          "documentName": "How to Record Audio in ETS.docx",
+          "snippetHead": "How to Record Audio in ETS Gather Equipment Locate the necessary equipment for your recording session (e.g., microphone,"
+        },
+        {
+          "documentName": "Spatial Audio Editing Bay Master Documentation (incomplete).docx",
+          "snippetHead": "Spatial Audio Editing Bay Instructions for Proper and Optimal Usage Preparing the Studio for Use 2 Turning on the Speake"
+        },
+        {
+          "documentName": "Spatial Audio Editing Bay Master Documentation (incomplete).docx",
+          "snippetHead": "our speaker setup in the audio editing bay. Navigate to Logic Pro → Settings → Audio… and select the I/O Assignments tab"
+        },
+        {
+          "documentName": "How to Put Multiple Spatial Audio Tracks on One Timeline - DaVinci Resolve.docx",
+          "snippetHead": "How to Render a Video in DaVinci Resolve with Multiple Spatial Audio Tracks on One Timeline Step 1 — Place your two Atmo"
+        }
+      ]
+    },
+    {
+      "category": "EB",
+      "question": "What is the software install process on the Alienware PC in the visual editing bay?",
+      "ok": true,
+      "ms": 1332,
+      "answer": "**Quick answer:** \nThe Alienware PC in the Visual Editing Bay has the software install process outlined in Source 1 - Downloading Software on the Alienware PC (outdated).docx.\n\n**Steps:**\n\n* Adobe Creative Cloud should be functional if a student uses their student account.\n* For other software, refer to Source 1 for their current status (e.g., Unity Hub is Not Loading, Rokoko requires an Admin Password, and Blender is Not Installed).\n* Follow the guidance for software installation in Source 1, using an Admin Username and Password as needed, while adhering to guidelines in Source 1 about usage and approval.",
+      "sources": [
+        {
+          "documentName": "Downloading Software on the Alienware PC (outdated).docx",
+          "snippetHead": "Adobe Creative Cloud- Working. Requires student account Allows students to download adobe products and use them Unity Hu"
+        },
+        {
+          "documentName": "ETS Task Backlog.docx",
+          "snippetHead": " area Equipment Room (Alessandra) Hang broom organizer Update to newest version of AssetTiger Inventory management Total"
+        },
+        {
+          "documentName": "Summer 2025 ETS Manager To-Do List.docx",
+          "snippetHead": "eate a redundant system to interface with QSYS and the BARCO projector Main Studio Research and implement ways to make m"
+        },
+        {
+          "documentName": "Spatial Audio Editing Bay Master Documentation (incomplete).docx",
+          "snippetHead": "Spatial Audio Editing Bay Instructions for Proper and Optimal Usage Preparing the Studio for Use 2 Turning on the Speake"
+        }
+      ]
+    },
+    {
+      "category": "SW",
+      "question": "How do I log into the LAES Drupal 7 website?",
+      "ok": true,
+      "ms": 985,
+      "answer": "1) Quick answer: You can log into the LAES Drupal 7 website by visiting https://laes.calpoly.edu/user and signing in with your Cal Poly Credentials. (Source 1 - How to Access Drupal 7.docx)\n\n2) Steps:\n- Visit https://laes.calpoly.edu/user\n- Sign in with your Cal Poly Credentials\n\nNo additional safety notes or steps are required based on the provided sources.",
+      "sources": [
+        {
+          "documentName": "How to Access Drupal 7.docx",
+          "snippetHead": "How to Access Drupal 7 To edit the LAES website Steps Visit https://laes.calpoly.edu/user Sign in with your Cal Poly Cre"
+        },
+        {
+          "documentName": "New Lab Manager Training Schedule.docx",
+          "snippetHead": "Created Fall 2024, still in progress Welcome, new LAES Lab Manager! How to get into the lab Lock box code: 7325 Tour of "
+        },
+        {
+          "documentName": "Right Sidebar Guide.docx",
+          "snippetHead": "Right Sidebar Guide This guide will teach you how to implement a Right Sidebar into a Drupal site. We are demonstrating "
+        },
+        {
+          "documentName": "Blocks Guide.docx",
+          "snippetHead": "A short guide on adding and configuring blocks on Drupal. Navigate to your website. In this guide we will be editing blo"
+        }
+      ]
+    },
+    {
+      "category": "SW",
+      "question": "How do I update the hero rotator on the LAES website?",
+      "ok": true,
+      "ms": 1154,
+      "answer": "Quick answer: \nTo update the hero rotator on the LAES website, you need to follow the Hero Rotator Guide.\n\nSteps:\n1. Click \"Add Content\" on the home page.\n2. Select \"Hero\" to add a new slide.\n3. Fill in the Title, image, text, and continue reading link for your slide (remember to specify an appearance order).\n4. Save the changes by selecting \"This Site\" and clicking \"Save\".\n\nSafety note:  None.\n\nConfirm if you need specific information or more detailed steps.",
+      "sources": [
+        {
+          "documentName": "Hero Rotator Guide.docx",
+          "snippetHead": "Below are the steps that you need to take to add a new slide to the hero rotator on the home page of the LAES website, a"
+        },
+        {
+          "documentName": "ETS Task Backlog.docx",
+          "snippetHead": " area Equipment Room (Alessandra) Hang broom organizer Update to newest version of AssetTiger Inventory management Total"
+        },
+        {
+          "documentName": "Lab Manager Recruitment Emails.docx",
+          "snippetHead": "ation on campus. Various administrators, faculty, and industry partners have already expressed an interest in collaborat"
+        },
+        {
+          "documentName": "ETS Task Backlog.docx",
+          "snippetHead": "LAES: Expressive Technologies Studio Task Backlog Formalize Lab Manager Processes (Alessandra) Write out item check out "
+        }
+      ]
+    },
+    {
+      "category": "SW",
+      "question": "What is the ICT process at ETS?",
+      "ok": true,
+      "ms": 1633,
+      "answer": "1) The ICT process at ETS involves ongoing technical support, professional training, and advice from industry professionals. (Source: ETS Support Needs.docx)\n2) Steps to maintain the ICT process: \n - Maintain an ongoing professional working relationship with industry support networks. \n - Stay aware of current industry standards and upcoming technologies. \n - Attend on-site and online training for technological innovations. \n - Use a robust, commercially oriented studio management system (e.g., Asset Tiger) to track equipment. \n3) \n - Safety note: When handling equipment, follow ETS policies and safety guidelines to avoid system conflicts and maintain compatibility.\n\nPlease confirm if you are referring to this specific ICT process or would like me to clarify further.",
+      "sources": [
+        {
+          "documentName": "ETS Support Needs.docx",
+          "snippetHead": "llaborations Maintain a lively and informative connection with studio support networks in CA for the cinema, theatre, mu"
+        },
+        {
+          "documentName": "ETS Support Needs.docx",
+          "snippetHead": "scope of the ETS will always exceed the technical and professional skill set of any single support staff member. To keep"
+        },
+        {
+          "documentName": "Summer 2025 ETS Manager To-Do List.docx",
+          "snippetHead": "Summer 2025 ETS Manager To-Do List Formalize Lab Manager Processes Write out item check out and return procedures for ma"
+        },
+        {
+          "documentName": "ICT Process.docx",
+          "snippetHead": "ICT Process Information and Communication Technology (ICT) Decisions - ICT Review Process Overview - Information Securit"
+        }
+      ]
+    },
+    {
+      "category": "SF",
+      "question": "Do I need MEWP certification to use the Genie scissor lift?",
+      "ok": true,
+      "ms": 1060,
+      "answer": "Quick answer: I do not have enough information to determine if MEWP certification is required to use the Genie scissor lift.\n\nSteps to confirm:\n\n* Check the 'Thursday Febuary 22 Meeting Notes Aidan,Ian,David.docx' for any specific requirements or guidelines for the Genie scissor lift.\n* Check if the 'ETS Support Needs.docx' document mentions any specific training or certification required for the scissor lift.\n* Consult with the person who has responsibility for scheduling Genie scissor lift usage, mentioned in the 'Summer 2025 ETS Manager To-Do List.docx' as 'Alessandra'. \n\nSafety note: When using the Genie scissor lift, always follow recommended safety procedures and protocols.",
+      "sources": [
+        {
+          "documentName": "ETS Support Needs.docx",
+          "snippetHead": "ing element system The Genie Scissor Lift and related work-at-height support systems Manage a multimedia equipment check"
+        },
+        {
+          "documentName": "Summer 2025 ETS Manager To-Do List.docx",
+          "snippetHead": "n capture devices to create a motion capture setup Clean whiteboard Scissor Lift (Alessandra) Perform maintenance and re"
+        },
+        {
+          "documentName": "Thursday Febuary 22 Meeting Notes Aidan,Ian,David.docx",
+          "snippetHead": "n of all equipment Fourth Level: Training System for new Lab Managers Waiver including safety guidelines, charges for ac"
+        },
+        {
+          "documentName": "ETS Task Backlog.docx",
+          "snippetHead": "nsult with Julie if this is still needed) Learn and document how presenters can have a dual screen to see presentation n"
+        }
+      ]
+    },
+    {
+      "category": "SF",
+      "question": "What are the safety rules for spray painting on campus?",
+      "ok": true,
+      "ms": 1342,
+      "answer": "1) Quick answer: Spray painting safety rules are not explicitly mentioned in the provided ETS documents.\n\n2) Steps:\n - Refer to ETS's lab rules regarding equipment use and maintenance (Responsible Use Agreement.docx).\n - Review campus safety protocols and emergency procedures (Responsible Use Agreement.docx).\n \n3) Safety note: If unsure about proper procedures, escalate to staff.\n\n4) To determine specific rules for spray painting, please confirm the availability of separate guidelines or protocols within the ETS documentation.",
+      "sources": [
+        {
+          "documentName": "Responsible Use Agreement.docx",
+          "snippetHead": " Tech Equipment Responsible Use Agreement RELEASE OF LIABILITY, PROMISE NOT TO SUE, ASSUMPTION OF RISK, AND AGREEMENT TO"
+        },
+        {
+          "documentName": "Responsible Use Agreement.docx",
+          "snippetHead": "s, or are designated by faculty, may be granted authorized access to the equipment. Students are expected to schedule ch"
+        },
+        {
+          "documentName": "Thursday Febuary 22 Meeting Notes Aidan,Ian,David.docx",
+          "snippetHead": "nated with facilities and related CP pay-for-use stipulations. All requests for ET Studios reservations must be made a f"
+        },
+        {
+          "documentName": "Thursday Febuary 22 Meeting Notes Aidan,Ian,David.docx",
+          "snippetHead": "ipment while in use for the production (100% is for the damage/repair/replacement itself, and 10% covers the personnel t"
+        }
+      ]
+    },
+    {
+      "category": "SF",
+      "question": "What is the Responsible Use Agreement and who needs to sign it?",
+      "ok": true,
+      "ms": 1057,
+      "answer": "1. The Responsible Use Agreement is a Tech Equipment Use Agreement that outlines rules and terms for students accessing departmental gear at Libral Arts Engineering Studies (LAES) Department. \n2. Steps:\n * Review the Responsible Use Agreement.docx\n * Sign the agreement before checking out any university-owned equipment.\n * Only officially enrolled students in LAES major/class or faculty-designated individuals are granted access to departmental gear.\n3. Safety Note: None relevant to this response.",
+      "sources": [
+        {
+          "documentName": "Responsible Use Agreement.docx",
+          "snippetHead": " Tech Equipment Responsible Use Agreement RELEASE OF LIABILITY, PROMISE NOT TO SUE, ASSUMPTION OF RISK, AND AGREEMENT TO"
+        },
+        {
+          "documentName": "Thursday Febuary 22 Meeting Notes Aidan,Ian,David.docx",
+          "snippetHead": "Consultation Fee— $75/30-minutes This is paid upfront by any potential client for a 30-minute consultation with the ET S"
+        },
+        {
+          "documentName": "Thursday Febuary 22 Meeting Notes Aidan,Ian,David.docx",
+          "snippetHead": "ipment while in use for the production (100% is for the damage/repair/replacement itself, and 10% covers the personnel t"
+        },
+        {
+          "documentName": "Invoice Breakdown.docx",
+          "snippetHead": "Invoice Breakdown Student Assistant Hours Training on equipment and the procedures to run an event Running the event Ove"
+        }
+      ]
+    },
+    {
+      "category": "RN",
+      "question": "What is the procedure for renting the studio space for a screening?",
+      "ok": true,
+      "ms": 1195,
+      "answer": "1) The procedure for renting the studio space for a screening involves submitting a request at least 4 months in advance and signing a contract, as stated in Source 2 - Invoice Breakdown.docx.\n\nSteps:\n- Submit request at least 4 months in advance (Source 2 - Invoice Breakdown.docx).\n- Sign contract before project origination meeting (Source 4 - Thursday Febuary 22 Meeting Notes Aidan,Ian,David.docx).\n- Provide 30-day advance notice for rescheduling, and pay a $500 non-refundable fee (Source 4 - Thursday Febuary 22 Meeting Notes Aidan,Ian,David.docx).\n\nSafety note:\n- Maintain equipment and audience safety during events (Source 1 - Thursday Febuary 22 Meeting Notes Aidan,Ian,David.docx).\n\nAdditional note: If the event is canceled 14-days or less prior to the reserved time, the ET Studio/LAES will retain all fees collected in advance—no refunds.",
+      "sources": [
+        {
+          "documentName": "Thursday Febuary 22 Meeting Notes Aidan,Ian,David.docx",
+          "snippetHead": "ipment while in use for the production (100% is for the damage/repair/replacement itself, and 10% covers the personnel t"
+        },
+        {
+          "documentName": "Invoice Breakdown.docx",
+          "snippetHead": "to ensure all equipment is functional, safe and that the space is clean. Consultation and Walkthrough Set fee for a lab "
+        },
+        {
+          "documentName": "Invoice Breakdown.docx",
+          "snippetHead": "Invoice Breakdown Student Assistant Hours Training on equipment and the procedures to run an event Running the event Ove"
+        },
+        {
+          "documentName": "Thursday Febuary 22 Meeting Notes Aidan,Ian,David.docx",
+          "snippetHead": "nated with facilities and related CP pay-for-use stipulations. All requests for ET Studios reservations must be made a f"
+        }
+      ]
+    },
+    {
+      "category": "RN",
+      "question": "What rules do visiting groups need to follow in ETS?",
+      "ok": true,
+      "ms": 1199,
+      "answer": "**Rules for visiting groups:**\n\n1. Visiting groups need to follow the rules outlined in the Thursday Febuary 22 Meeting Notes Aidan,Ian,David.docx and Responsible Use Agreement.docx.\n**Steps:**\n* Schedule check-out and check-in appointments through the ETS Bookings page.\n* Ensure equipment is returned in neat and orderly condition and in a timely fashion.\n* Pay the usage fee of $150/hour, and additional charges for any damages, disorder, or additional expenses.\n\n**Safety note (not specifically relevant to visiting groups, but included for completeness):**\n* Students are expected to follow campus safety protocols.\n\nTo confirm any specific details, please refer to the Thursday Febuary 22 Meeting Notes Aidan,Ian,David.docx and Responsible Use Agreement.docx.",
+      "sources": [
+        {
+          "documentName": "Thursday Febuary 22 Meeting Notes Aidan,Ian,David.docx",
+          "snippetHead": "nated with facilities and related CP pay-for-use stipulations. All requests for ET Studios reservations must be made a f"
+        },
+        {
+          "documentName": "Responsible Use Agreement.docx",
+          "snippetHead": " Tech Equipment Responsible Use Agreement RELEASE OF LIABILITY, PROMISE NOT TO SUE, ASSUMPTION OF RISK, AND AGREEMENT TO"
+        },
+        {
+          "documentName": "Thursday Febuary 22 Meeting Notes Aidan,Ian,David.docx",
+          "snippetHead": "ipment while in use for the production (100% is for the damage/repair/replacement itself, and 10% covers the personnel t"
+        },
+        {
+          "documentName": "ETS Support Needs.docx",
+          "snippetHead": "scope of the ETS will always exceed the technical and professional skill set of any single support staff member. To keep"
+        }
+      ]
+    },
+    {
+      "category": "RN",
+      "question": "Where do I find the cue sheet template for an event?",
+      "ok": true,
+      "ms": 1130,
+      "answer": "You do not have a source that contains a cue sheet template for an event. \n\nTo confirm, please check with Alessandra Gardner, the Studio Contact mentioned in Source 1, or the Lab Managers listed in Source 1.",
+      "sources": [
+        {
+          "documentName": "Studio Event Overview Template.docx",
+          "snippetHead": "e(s) Contact info Technical Coordinator Lab Managers Faculty Facilities Friday, September 26th, 2024 4:00 pm Wedding reh"
+        },
+        {
+          "documentName": "Spanos rental request form.docx",
+          "snippetHead": "urned to the Cal Poly Theatre, and the required deposit has been paid. Proper identification (current driver’s license) "
+        },
+        {
+          "documentName": "Spanos rental request form.docx",
+          "snippetHead": "endees (per day) 450 CATERING AND FOOD SERVICE REQUIREMENTS To arrange for catering for the event, contact Campus Cateri"
+        },
+        {
+          "documentName": "Spanos rental request form.docx",
+          "snippetHead": " REQUEST FOR USE ALEX & FAYE SPANOS THEATRE SAN LUIS OBISPO, CALIFORNIA DAY(s) of WEEK Friday DATE(s) of EVENT 2/7/25 EV"
+        }
+      ]
+    },
+    {
+      "category": "OP",
+      "question": "How do I generate an ETS invoice for a studio rental?",
+      "ok": true,
+      "ms": 1421,
+      "answer": "1. To generate an ETS invoice for a studio rental, confirm the client's CP chart string and usage details with the site use/reservation contract. \n2. Follow these steps:\n    * Identify the client's CP chart string using Source 1, the Thursday February 22 Meeting Notes, as all campus clients will provide one for billing.\n    * Calculate the usage fee based on Source 1's $150/hour charge, including set-up, take-down, and cleaning time.\n    * Confirm the project's consultation and origination fees, as per the project specifications, to calculate the total invoice amount.\n    * Create the invoice through ETS's billing process or Asset Tiger, considering the provided documentation as a starting point, as Source 2's Summer 2025 ETS Manager To-Do List does not detail the invoicing process.\n* Safety Note: When handling client contracts and financial information, follow university's data protection and confidentiality procedures (Source 2's Summer 2025 ETS Manager To-Do List).\n3. If unsure about the invoicing process or need clarification, confirm with the ETS documentation provided and consider consulting ETS's Manager Meetings, if available.",
+      "sources": [
+        {
+          "documentName": "Thursday Febuary 22 Meeting Notes Aidan,Ian,David.docx",
+          "snippetHead": "ipment while in use for the production (100% is for the damage/repair/replacement itself, and 10% covers the personnel t"
+        },
+        {
+          "documentName": "Summer 2025 ETS Manager To-Do List.docx",
+          "snippetHead": "Summer 2025 ETS Manager To-Do List Formalize Lab Manager Processes Write out item check out and return procedures for ma"
+        },
+        {
+          "documentName": "Thursday Febuary 22 Meeting Notes Aidan,Ian,David.docx",
+          "snippetHead": "nated with facilities and related CP pay-for-use stipulations. All requests for ET Studios reservations must be made a f"
+        },
+        {
+          "documentName": "Thursday Febuary 22 Meeting Notes Aidan,Ian,David.docx",
+          "snippetHead": "Consultation Fee— $75/30-minutes This is paid upfront by any potential client for a 30-minute consultation with the ET S"
+        }
+      ]
+    },
+    {
+      "category": "OP",
+      "question": "What is the studio event overview template used for?",
+      "ok": true,
+      "ms": 1311,
+      "answer": "1. The studio event overview template is used to provide a detailed breakdown of an event planned in the ETS studio.\n2. Steps to complete a studio event overview template:\n * Provide event name, date, and details of guests attending.\n * List studio contact information (e.g., Alessandra Gardner's name, office phone, cell phone, and email).\n * Identify the event host(s), including their name(s), contact information, and technical coordinator.\n * Outline the event schedule, including setup, event start time, and tear-down.\n * Review and sign the template to confirm the event details.\n3. No safety note relevant to this template.\n \n(I used the 'Studio Event Overview Template.docx' and Thursday February 22 Meeting Notes Aidan,Ian,David.docx for this answer)",
+      "sources": [
+        {
+          "documentName": "Invoice Breakdown.docx",
+          "snippetHead": "Invoice Breakdown Student Assistant Hours Training on equipment and the procedures to run an event Running the event Ove"
+        },
+        {
+          "documentName": "ETS Task Backlog.docx",
+          "snippetHead": "lights off, etc.) - consult the theatre dept. Research and purchase wireless DMX cable or safely route the current DMX c"
+        },
+        {
+          "documentName": "Thursday Febuary 22 Meeting Notes Aidan,Ian,David.docx",
+          "snippetHead": "nated with facilities and related CP pay-for-use stipulations. All requests for ET Studios reservations must be made a f"
+        },
+        {
+          "documentName": "Studio Event Overview Template.docx",
+          "snippetHead": "ET Studios Event OverviewName of Event (ie. ISLA 341 Final Film Review, or Smith Movie Night)Friday, September 27th, 202"
+        }
+      ]
+    },
+    {
+      "category": "ON",
+      "question": "What is the lab manager onboarding process?",
+      "ok": true,
+      "ms": 1379,
+      "answer": "**Quick Answer:** The lab manager onboarding process involves expressing interest, meeting with lab manager team, completing employee paperwork, and familiarizing oneself with lab responsibilities and equipment.\n\n**Steps:**\n\n• Express interest by emailing a lab manager (Source 1 - Initial Email)\n• Meet with lab manager team to discuss key attributes and expectations (Source 2 - Meeting Agenda 9-28-23)\n• Complete necessary employee paperwork with Luna (Source 3 - Follow-up Email)\n• Familiarize oneself with lab responsibilities and equipment, including weekly emails and lab coverage (Source 2 - Meeting Agenda 9-28-23)\n\n**Safety Note:** None specific\n\nPlease confirm that you wish to become a LAES lab manager before proceeding with employee paperwork. (Source 3 - Follow-up Email)",
+      "sources": [
+        {
+          "documentName": "Lab Manager Recruitment Emails.docx",
+          "snippetHead": "Lab Manager Recruitment Initial Email Send the following to see who is interested in becoming a lab manager: Hi all, We "
+        },
+        {
+          "documentName": "Meeting Agenda 9-28-23.docx",
+          "snippetHead": "Lab Manager Meeting 9/28/23 Agenda: Introductions Key Attributes Proactive Self-Motivation Independent Dependable Thorou"
+        },
+        {
+          "documentName": "Lab Manager Recruitment Emails.docx",
+          "snippetHead": "ally support LAES projects, grants, and courses. Graduation: Help us setup and run our LAES graduation ceremony. Note, w"
+        },
+        {
+          "documentName": "Summer 2025 ETS Manager To-Do List.docx",
+          "snippetHead": "Summer 2025 ETS Manager To-Do List Formalize Lab Manager Processes Write out item check out and return procedures for ma"
+        }
+      ]
+    },
+    {
+      "category": "ON",
+      "question": "How does the student timesheet process work for lab managers?",
+      "ok": true,
+      "ms": 1328,
+      "answer": "1) The student timesheet process for lab managers involves submitting work hours through the Payroll - Student Timesheet document in Expressive Technology Studios SharePoint.\n\nSteps:\n* Check the schedule on the home page in SharePoint (/Users/pranjeet/AIInt/LAES FOLDER/Manager Meetings/2023-2024/Meeting Agenda 10-12-23.docx).\n* Create new work items or update existing ones, and respond to lab manager emails (/Users/pranjeet/AIInt/LAES FOLDER/Manager Meetings/2023-2024/Meeting Agenda 10-26-23.docx).\n* Update your schedule and check daily, weekly, and monthly activities (/Users/pranjeet/AIInt/LAES FOLDER/Manager Meetings/2023-2024/Meeting Agenda 10-26-23.docx).\n* Submit work hours through the Payroll - Student Timesheet document in SharePoint (/Users/pranjeet/AIInt/LAES FOLDER/Manager Meetings/2023-2024/Meeting Agenda 10-12-23.docx).\n* Ensure accurate documentation and entry of hours, referencing Meeting notes and document updates.\n\nSafety Notes:\n* None.",
+      "sources": [
+        {
+          "documentName": "Meeting Agenda 10-12-23.docx",
+          "snippetHead": "Lab Manager Meeting 10/12/23 Agenda: Expressive Technology Studios SharePoint Home – Calendar – Schedule Work Daily, Wee"
+        },
+        {
+          "documentName": "Meeting Agenda 9-28-23.docx",
+          "snippetHead": "Lab Manager Meeting 9/28/23 Agenda: Introductions Key Attributes Proactive Self-Motivation Independent Dependable Thorou"
+        },
+        {
+          "documentName": "Meeting Agenda 10-26-23.docx",
+          "snippetHead": "Lab Manager Meeting 10/26/23 Agenda: Expressive Technology Studios SharePoint Work Flow (for me) Check schedule on home "
+        },
+        {
+          "documentName": "'Meetings' Contents.docx",
+          "snippetHead": "The Meetings folder is for recording meeting notes for lab managers to reference while working. Notes should be organize"
+        }
+      ]
+    },
+    {
+      "category": "ON",
+      "question": "What is the new lab manager training schedule?",
+      "ok": true,
+      "ms": 1082,
+      "answer": "1) The new lab manager training schedule is not specified in the provided documents, but it is mentioned in Meeting Agenda 11-30-23.docx that a new schedule will start in Winter quarter.\nSource:  Meeting Agenda 11-30-23.docx (/Users/pranjeet/AIInt/LAES FOLDER/Manager Meetings/2023-2024/Meeting Agenda 11-30-23.docx)\n\nSteps to confirm the training schedule:\n* Check if there's a follow-up Meeting Agenda or Lab Manager email discussing the new schedule.\n* Confirm if any specific training sessions or meetings have been set up for the Winter quarter.\n* Check for updates on the Lab Manager Recruitment Emails, specifically the follow-up email discussing the probationary period and duties.\n\nNote for Safety procedures: None relevant.",
+      "sources": [
+        {
+          "documentName": "Lab Manager Recruitment Emails.docx",
+          "snippetHead": "Lab Manager Recruitment Initial Email Send the following to see who is interested in becoming a lab manager: Hi all, We "
+        },
+        {
+          "documentName": "Meeting Agenda 9-28-23.docx",
+          "snippetHead": "Lab Manager Meeting 9/28/23 Agenda: Introductions Key Attributes Proactive Self-Motivation Independent Dependable Thorou"
+        },
+        {
+          "documentName": "Meeting Agenda 10-12-23.docx",
+          "snippetHead": "Lab Manager Meeting 10/12/23 Agenda: Expressive Technology Studios SharePoint Home – Calendar – Schedule Work Daily, Wee"
+        },
+        {
+          "documentName": "Meeting Agenda 11-30-23.docx",
+          "snippetHead": "Lab Manager Meeting 11/30/23 Agenda: Friday updates Work Items Suit and Router in Classroom Did it get put into DB? Stud"
+        }
+      ]
+    },
+    {
+      "category": "OP",
+      "question": "Who do I contact at ETS if I have a question about the BARCO projector?",
+      "ok": true,
+      "ms": 988,
+      "answer": "Quick answer: To contact ETS staff for questions about the BARCO projector, call Rob Schultz at 805-440-5165 or text him, according to the meeting and BARCO Projector Service Appointment document (Source 1).\n\nSteps:\n- Call Rob Schultz at 805-440-5165\n- Text Rob Schultz if he doesn't answer\n\nSafety note: None specific to this scenario.",
+      "sources": [
+        {
+          "documentName": "112224 Meeting and BARCO Projector Service Appnt.docx",
+          "snippetHead": "11/22/24 Meeting and BARCO Projector Service Appointment with Rob Schultz and Alessandra Gardner Notes: Having a carpet "
+        },
+        {
+          "documentName": "ETS Support Needs.docx",
+          "snippetHead": "ETS Support Needs General Description Permanent full time technical coordinator staff position Projects need to be manag"
+        },
+        {
+          "documentName": "ETS Support Needs.docx",
+          "snippetHead": " necessary support, making it unstable at best to use in such a public, un-supported context. Maintaining a contract for"
+        },
+        {
+          "documentName": "112224 Meeting and BARCO Projector Service Appnt.docx",
+          "snippetHead": "fication Red - don't run, there's a big problem Powering Off the BARCO Open the Dolby IMS 3000 interface application Cli"
+        }
+      ]
+    },
+    {
+      "category": "OP",
+      "question": "What non-tech inventory does ETS track?",
+      "ok": true,
+      "ms": 945,
+      "answer": "Non-tech inventory at ETS includes non-equipment items that support the facility's operations, such as information cards, brochures, and signage. \n\nSteps:\n- The information cards are printed and placed in various locations such as CENG advising, the Dream Center, and likely other university buildings (Source 3).\n- These information cards aim to promote LAES and attract student interest (Source 3).\n- A video or presentation about LAES is also being prepared (Source 3).\n\nSafety note: None.\n\nTo confirm, review Source 3's Summer 2025 ETS Manager To-Do List for details on informational materials and promotional efforts.",
+      "sources": [
+        {
+          "documentName": "ETS Support Needs.docx",
+          "snippetHead": "scope of the ETS will always exceed the technical and professional skill set of any single support staff member. To keep"
+        },
+        {
+          "documentName": "Responsible Use Agreement.docx",
+          "snippetHead": " Tech Equipment Responsible Use Agreement RELEASE OF LIABILITY, PROMISE NOT TO SUE, ASSUMPTION OF RISK, AND AGREEMENT TO"
+        },
+        {
+          "documentName": "Summer 2025 ETS Manager To-Do List.docx",
+          "snippetHead": "Summer 2025 ETS Manager To-Do List Formalize Lab Manager Processes Write out item check out and return procedures for ma"
+        },
+        {
+          "documentName": "ETS Support Needs.docx",
+          "snippetHead": "ince the 101 room has been in use since Spring 2023, less than 20% of the installed telecommunication and network system"
+        }
+      ]
+    },
+    {
+      "category": "HW",
+      "question": "How do I use the Mustang 60 3D printer?",
+      "ok": true,
+      "ms": 907,
+      "answer": "1) There is no information provided on how to use the Mustang 60 3D printer from the given sources. (Neither document is named \"Musustang 60 3D printer\" or anything similar)\n\n2) Confirm if there is a specific document or procedure available for the Mustang 60 3D printer within the ETS documentation.\n\n3) None",
+      "sources": [
+        {
+          "documentName": "Hero Rotator Guide.docx",
+          "snippetHead": "Below are the steps that you need to take to add a new slide to the hero rotator on the home page of the LAES website, a"
+        },
+        {
+          "documentName": "Spatial Audio Editing Bay Master Documentation (incomplete).docx",
+          "snippetHead": "Spatial Audio Editing Bay Instructions for Proper and Optimal Usage Preparing the Studio for Use 2 Turning on the Speake"
+        },
+        {
+          "documentName": "How to Access DaVinci Resolve.docx",
+          "snippetHead": "How to Access DaVinci Resolve Use this software for video editing, especially for spatial audio (using this software is "
+        },
+        {
+          "documentName": "How to Access DaVinci Resolve.docx",
+          "snippetHead": "How to Access DaVinci Resolve Use this software for video editing, especially for spatial audio (using this software is "
+        }
+      ]
+    },
+    {
+      "category": "OP",
+      "question": "What goes on the ETS task backlog and who maintains it?",
+      "ok": true,
+      "ms": 1093,
+      "answer": "1) The ETS task backlog is maintained by the permanent full-time technical coordinator staff position, along with four to five paid lab managers/assistants. (Source: ETS Support Needs.docx)\n2) Steps: \n* The technical coordinator is responsible for managing and monitoring projects.\n* Lab managers/assistants are trained to use the space to its full potential.\n* They need ongoing training and maintenance for the studio's equipment and software.\n* They require support in adapting to local production needs.\n* They need to maintain relationships with industry support networks.\n* Document system testing results and refinements.\n3. Safety note: Ensure that staff and students receive necessary training on safety regulations for equipment usage, as stated in ETS Support Needs.docx.",
+      "sources": [
+        {
+          "documentName": "ETS Support Needs.docx",
+          "snippetHead": "scope of the ETS will always exceed the technical and professional skill set of any single support staff member. To keep"
+        },
+        {
+          "documentName": "ETS Support Needs.docx",
+          "snippetHead": "ETS Support Needs General Description Permanent full time technical coordinator staff position Projects need to be manag"
+        },
+        {
+          "documentName": "ETS Support Needs.docx",
+          "snippetHead": "ment systems are custom built to best adapt to local production needs, which the ETS will also require as the use of thi"
+        },
+        {
+          "documentName": "ETS Support Needs.docx",
+          "snippetHead": "llaborations Maintain a lively and informative connection with studio support networks in CA for the cinema, theatre, mu"
+        }
+      ]
+    },
+    {
+      "category": "OP",
+      "question": "What are the ETS Board guidelines?",
+      "ok": true,
+      "ms": 1152,
+      "answer": "1) The ETS Board guidelines are informal and mostly documented in meeting notes. \nDocument cited: Thursday Febuary 22 Meeting Notes Aidan,Ian,David.docx\n\n2) Steps:\n- Review the ETS Manager To-Do List (Source 2) for formalization of processes.\n- Familiarize yourself with the Responsible Use Agreement (Source 4) and its procedures.\n- Discuss and agree on guidelines with departmental staff and management.\n- Clarify LAES project requirements (Source 3).\n\n3) Safety note:\n- Review the Responsible Use Agreement (Source 4) for guidelines and liability policies.\n\nNote: Some information seems to be documented in meeting notes (Source 3) and the ETS Manager To-Do List (Source 2) but does not seem to be formalized and may require further discussion to establish clear guidelines.",
+      "sources": [
+        {
+          "documentName": "ETS Support Needs.docx",
+          "snippetHead": "scope of the ETS will always exceed the technical and professional skill set of any single support staff member. To keep"
+        },
+        {
+          "documentName": "Summer 2025 ETS Manager To-Do List.docx",
+          "snippetHead": "Summer 2025 ETS Manager To-Do List Formalize Lab Manager Processes Write out item check out and return procedures for ma"
+        },
+        {
+          "documentName": "Thursday Febuary 22 Meeting Notes Aidan,Ian,David.docx",
+          "snippetHead": "nated with facilities and related CP pay-for-use stipulations. All requests for ET Studios reservations must be made a f"
+        },
+        {
+          "documentName": "Responsible Use Agreement.docx",
+          "snippetHead": " Tech Equipment Responsible Use Agreement RELEASE OF LIABILITY, PROMISE NOT TO SUE, ASSUMPTION OF RISK, AND AGREEMENT TO"
+        }
+      ]
+    },
+    {
+      "category": "OP",
+      "question": "What is the Jack Cashin ETS Corporation Fund?",
+      "ok": true,
+      "ms": 1176,
+      "answer": "1) The Jack Cashin ETS Corporation Fund is a donation aimed to meet the equipment needs and purchases for ETS at the discretion of the LAES Directors, David Gillette and/or Michael Haungs. (The Jack Cashin ETS Corporation Fund Intent.docx)\n\n2) Steps:\n- Felicia and Jack Cashin donated $153,567.45 to LAES in December 2024.\n- They confirmed their intent in an email to Moon-ja Yunouye-Petz on April 30, 2025.\n- The donation is intended for equipment needs/purchases for ETS.\n \n3) Safety note: None relevant.\n \n4) (If unsure: Confirm whether any other donations exist related to this fund.)",
+      "sources": [
+        {
+          "documentName": "The Jack Cashin ETS Corporation Fund Intent.docx",
+          "snippetHead": "The Jack Cashin ETS Corporation Fund is intended to provide the LAES directors the capability to provide long-term softw"
+        },
+        {
+          "documentName": "The Jack Cashin ETS Corporation Fund Intent.docx",
+          "snippetHead": "t needs/purchases for ETS at the discretion of the LAES Directors, David Gillette and/or Michael Haungs. Please let me k"
+        },
+        {
+          "documentName": "The Jack Cashin ETS Corporation Fund Intent.docx",
+          "snippetHead": "oon as the tariff chaos settles down this may be our 2025 or 2026 gift. The use of LED screens in movie productions is i"
+        },
+        {
+          "documentName": "ETS Support Needs.docx",
+          "snippetHead": "ince the 101 room has been in use since Spring 2023, less than 20% of the installed telecommunication and network system"
+        }
+      ]
+    },
+    {
+      "category": "OP",
+      "question": "What is the standard operating procedure template used for?",
+      "ok": true,
+      "ms": 1325,
+      "answer": "- 3.1 Standard Operating Procedures\nEvery standard operating procedure is to include a specific title, a clear purpose\nof the procedure, and a description of when it should be used.\n\nUsing Source 1, the template for Standard Operating Procedure (SOP) is designed for procedures that require a combination of several steps to achieve a specific outcome.",
+      "sources": [
+        {
+          "documentName": "Standard Operating Procedure Template.docx",
+          "snippetHead": "How to use the template: https://www.youtube.com/watch?v=Ezf72VMzQZU Title of Standard Operating Procedure Here (How To."
+        },
+        {
+          "documentName": "ET Studios Management Board Guidelines_v1.docx",
+          "snippetHead": "ops2.xml �$\u0000(� \u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000 ����0\u0014E���\u0010�>&\u001d��b\u0014�Xp��6��Zhޓ&��0�>Y]�=p���\u0013G��) L\u0006��\u0006�\u0014�\u001b�a�vm�7��=u~"
+        },
+        {
+          "documentName": "Meeting Agenda 10-12-23.docx",
+          "snippetHead": "Lab Manager Meeting 10/12/23 Agenda: Expressive Technology Studios SharePoint Home – Calendar – Schedule Work Daily, Wee"
+        },
+        {
+          "documentName": "ETS Task Backlog.docx",
+          "snippetHead": "nsult with Julie if this is still needed) Learn and document how presenters can have a dual screen to see presentation n"
+        }
+      ]
+    },
+    {
+      "category": "SW",
+      "question": "What tips do you have for using NotebookLM with ETS materials?",
+      "ok": true,
+      "ms": 1309,
+      "answer": "1) To use NotebookLM with ETS materials, ensure you follow the guidelines in the Responsible Use Agreement (document name: Responsibe Use Agreement.docx) for accessing and using lab equipment.\n\n2) Steps:\n- Read and agree to the terms in the Responsible Use Agreement (Source 4).\n- Schedule check-out and check-in appointments through the ETS Bookings page (Source 4).\n- Familiarize yourself with the equipment and procedures through lab manager tutorials and handbook materials (Source 1).\n- Use equipment in compliance with the procedures and guidelines outlined in the manager to-do list (Source 1).\n\n3) Safety note: Be aware that failure to follow procedures and use equipment responsibly may result in damage, liability, and disciplinary action.\n\n4) To ensure you're on the right track, confirm that you have the relevant permissions, training, and guidelines in place for your specific use case. Refer to Source 4 and Source 1 as relevant.",
+      "sources": [
+        {
+          "documentName": "Summer 2025 ETS Manager To-Do List.docx",
+          "snippetHead": "Summer 2025 ETS Manager To-Do List Formalize Lab Manager Processes Write out item check out and return procedures for ma"
+        },
+        {
+          "documentName": "ETS Support Needs.docx",
+          "snippetHead": "scope of the ETS will always exceed the technical and professional skill set of any single support staff member. To keep"
+        },
+        {
+          "documentName": "ETS Support Needs.docx",
+          "snippetHead": "llaborations Maintain a lively and informative connection with studio support networks in CA for the cinema, theatre, mu"
+        },
+        {
+          "documentName": "Responsible Use Agreement.docx",
+          "snippetHead": " Tech Equipment Responsible Use Agreement RELEASE OF LIABILITY, PROMISE NOT TO SUE, ASSUMPTION OF RISK, AND AGREEMENT TO"
+        }
+      ]
+    },
+    {
+      "category": "UK",
+      "question": "How do I bake a chocolate cake?",
+      "ok": true,
+      "ms": 1506,
+      "answer": "I��.\t1.0.1.1.\tAll food must be eaten outside of the studio space.\nSource 2 - ETS Rules.pdf:\n\t1.0.1.2.\tNo cooking or heating of any kind allowed in the studio space, except for popcorn machines provided by ETS.\nSource 3 - Studio Rentals Procedures.pdf (same path)\n\t4.2.4.\tNo smoking, food, or drink allowed in the studio.\nSource 4 - BARCO Projector.pdf (a local document for the projector)\nThis question does't relate to any equipment, but a personal food-related question.\n\nAnswer:\nSince baking a chocolate cake involves cooking, and cooking is not allowed inside the studio space (Source 2 - ETS Rules.pdf), this is not possible.\n\nI do not know.\nConfirm with the ETS staff if you can bake food in a designated facility elsewhere. \n\nHowever, a chocolate cake can potentially be ordered (Steps)\n*   Order online from a food delivery service or bakery.\n*   Pick up from delivery service or bakery.\n*   Follow Studio Rules to consume the cake outside of the studio space.",
+      "sources": [
+        {
+          "documentName": "ETS Rules.pdf",
+          "snippetHead": "�\u0007sE��w;\u0000\u0014ce��\u0000\u001d�� �)��\u0016��Ⱦ�\u000e��W\u0010O�}yK8+��h���V ���/����h��k\u0010\u001d��u <\u0012�c@�_'r������� q\u000f��̌F�U���\"acc������z��\u0017+�PRQǯ����"
+        },
+        {
+          "documentName": "Blocks Guide.docx",
+          "snippetHead": "A short guide on adding and configuring blocks on Drupal. Navigate to your website. In this guide we will be editing blo"
+        },
+        {
+          "documentName": "ETS Rules.pdf",
+          "snippetHead": "Nu�t�(2 �L�p8r�\u001ck�����yff\u0006x�w��Q�������MMM(���䔖�655ݿ�H$�\u0018����� \u000f\u0012\u0015\u0015\u0015� c�B[[[III^^��ȈH$B�\u0004ο\u001a\u001b\u001b������@ �]yhh\bm�999��A���b"
+        },
+        {
+          "documentName": "MEWP Certificates.pdf",
+          "snippetHead": "%PDF-1.4 %���� 1 0 obj << /Type /Catalog /Version /1.4 /Pages 2 0 R /StructTreeRoot 3 0 R /MarkInfo 4 0 R /Lang (en) /Vi"
+        }
+      ]
+    },
+    {
+      "category": "UK",
+      "question": "What is the WiFi password for the dorms?",
+      "ok": true,
+      "ms": 1220,
+      "answer": "1. I do not know the WiFi password for the dorms. The provided sources only mention the admin password and usernames for specific machines, not dorm WiFi access.\n2. To set up a meeting with Michael about fixing the password issue, follow these steps:\n   - Set up a meeting with Michael through your preferred method (likely email or in-person).\n   - Mention fixing the password issue for CLA-181-104C-1 and updating the Software Process Sign.\n3. No safety note is relevant for this task.\n4. To confirm, review Document 2 - Downloading Software on the Alienware PC (outdated).docx for information on the admin password.",
+      "sources": [
+        {
+          "documentName": "Downloading Software on the Alienware PC (outdated).docx",
+          "snippetHead": "Adobe Creative Cloud- Working. Requires student account Allows students to download adobe products and use them Unity Hu"
+        },
+        {
+          "documentName": "Downloading Software on the Alienware PC (outdated).docx",
+          "snippetHead": "use your best judgement and when in doubt ask Michael or David for assistance and guidance. If for some reason the passw"
+        },
+        {
+          "documentName": "New Lab Manager Training Schedule.docx",
+          "snippetHead": "Created Fall 2024, still in progress Welcome, new LAES Lab Manager! How to get into the lab Lock box code: 7325 Tour of "
+        },
+        {
+          "documentName": "Visual Editing Bay Alienware Software Process Sign.docx",
+          "snippetHead": " Software Preinstalled: Adobe Creative Cloud Metaquest Link Blender Rokoko Studio Unity DaVinci Resolve Studio If you wa"
+        }
+      ]
+    },
+    {
+      "category": "UK",
+      "question": "Can the BARCO projector run Crysis at 4K 120Hz?",
+      "ok": true,
+      "ms": 1096,
+      "answer": "**Quick answer**: There is no information in the provided ETS documents regarding the BARCO projector's capabilities to run Crysis at 4K 120Hz.\n\n**Steps**: \n- Review Source 4: ETS Maintenance.docx for any mention of BARCO capabilities.\n- Consult with Shawn Jones or other technical staff members mentioned in Source 4.\n\n**Safety note**: None.",
+      "sources": [
+        {
+          "documentName": "112224 Meeting and BARCO Projector Service Appnt.docx",
+          "snippetHead": "11/22/24 Meeting and BARCO Projector Service Appointment with Rob Schultz and Alessandra Gardner Notes: Having a carpet "
+        },
+        {
+          "documentName": "112224 Meeting and BARCO Projector Service Appnt.docx",
+          "snippetHead": "ector from the wall.Dallas key code: 12345612 How Often to Turn Off the BARCO?If you are going to be using the BARCO aga"
+        },
+        {
+          "documentName": "112224 Meeting and BARCO Projector Service Appnt.docx",
+          "snippetHead": "t's an exothermic reaction- the water will get warm, should not get hot Use Paint brush to brush over screens softly on "
+        },
+        {
+          "documentName": "ETS Maintenance.docx",
+          "snippetHead": "ETS Maintenance Amazon Wishlist to order Spr24 https://www.amazon.com/hz/wishlist/dl/invite/fCo5yd7?ref_=wl_share PROJEC"
+        }
+      ]
+    }
+  ]
+}
