@@ -4,10 +4,13 @@ import path from "path";
 import { db } from "./db";
 import { config } from "./config";
 import { extractTextFromBuffer, chunkText } from "./textExtraction";
-import { generateEmbeddingsForDocument } from "./embeddingService";
+import {
+  generateEmbeddingsForDocument,
+  embedMissingChunks,
+} from "./embeddingService";
 
 export class SyncService {
-  async indexLocalFolder(): Promise<{ documentsSynced: number }> {
+  async indexLocalFolder(): Promise<{ documentsSynced: number; ghostsRemoved: number }> {
     if (!config.localLaesFolder) {
       throw new Error(
         "LOCAL_LAES_FOLDER is not configured. Set it in backend/.env to a local folder synced from OneDrive.",
@@ -20,17 +23,94 @@ export class SyncService {
     }
 
     const files = this.walkFolder(root);
+    const seenPaths = new Set<string>();
 
     let count = 0;
     for (const filePath of files) {
       const relPath = path.relative(root, filePath);
       if (!this.isSupportedFile(filePath)) continue;
+      seenPaths.add(filePath);
       // Use the full path as a stable drive_item_id surrogate.
       await this.ingestLocalFile(filePath, relPath);
       count += 1;
     }
 
-    return { documentsSynced: count };
+    // Purge ghost documents: rows whose source file no longer exists on disk
+    // (renamed, moved, deleted, or left over from a previous folder layout).
+    // The DB has been accumulating these across reorganizations; without this
+    // step the bot keeps citing files that aren't there anymore.
+    const ghostsRemoved = this.purgeGhostDocuments(seenPaths);
+
+    // Backfill embeddings for any chunks that were created earlier but never
+    // got an embedding row (e.g. previous Cohere runs that bailed mid-pass).
+    // Without this, semanticSearch never sees those chunks.
+    try {
+      const filled = await embedMissingChunks();
+      if (filled > 0) {
+        // eslint-disable-next-line no-console
+        console.log(`Backfilled embeddings for ${filled} chunk(s).`);
+      }
+    } catch (err) {
+      // eslint-disable-next-line no-console
+      console.warn(
+        "Embedding backfill failed (will retry on next reindex):",
+        (err as Error)?.message ?? err,
+      );
+    }
+
+    return { documentsSynced: count, ghostsRemoved };
+  }
+
+  private purgeGhostDocuments(seenPaths: Set<string>): number {
+    const rows = db
+      .prepare(
+        "SELECT id, drive_item_id, last_modified FROM documents ORDER BY last_modified DESC",
+      )
+      .all() as { id: string; drive_item_id: string; last_modified: string }[];
+
+    // Identify duplicates: same drive_item_id used by more than one row. Keep
+    // the most-recently-modified one (already first due to ORDER BY DESC).
+    const keptPerDriveItem = new Set<string>();
+    const toDelete: { id: string; reason: string }[] = [];
+    for (const r of rows) {
+      if (keptPerDriveItem.has(r.drive_item_id)) {
+        toDelete.push({ id: r.id, reason: "duplicate" });
+        continue;
+      }
+      keptPerDriveItem.add(r.drive_item_id);
+
+      if (seenPaths.has(r.drive_item_id)) continue;
+      // Only treat as stale if drive_item_id looks like a filesystem path AND
+      // that path doesn't exist anymore. Avoids deleting rows from older sync
+      // backends (e.g. OneDrive item IDs) we can't independently verify.
+      if (!r.drive_item_id.startsWith("/")) continue;
+      if (!fs.existsSync(r.drive_item_id)) {
+        toDelete.push({ id: r.id, reason: "ghost" });
+      }
+    }
+
+    if (toDelete.length === 0) return 0;
+
+    const delDoc = db.prepare("DELETE FROM documents WHERE id = ?");
+    const delChunks = db.prepare("DELETE FROM chunks WHERE document_id = ?");
+    const delEmbeds = db.prepare(
+      "DELETE FROM embeddings WHERE chunk_id IN (SELECT id FROM chunks WHERE document_id = ?)",
+    );
+    const tx = db.transaction(() => {
+      for (const r of toDelete) {
+        delEmbeds.run(r.id);
+        delChunks.run(r.id);
+        delDoc.run(r.id);
+      }
+    });
+    tx();
+    const ghosts = toDelete.filter((r) => r.reason === "ghost").length;
+    const dupes = toDelete.filter((r) => r.reason === "duplicate").length;
+    // eslint-disable-next-line no-console
+    console.log(
+      `Purged ${toDelete.length} document row(s): ${ghosts} ghost (missing on disk), ${dupes} duplicate.`,
+    );
+    return toDelete.length;
   }
 
   async syncOnce(): Promise<{ documentsSynced: number }> {
@@ -56,7 +136,9 @@ export class SyncService {
 
   private isSupportedFile(filePath: string): boolean {
     const lower = filePath.toLowerCase();
-    return [".pdf", ".docx", ".txt", ".md"].some((ext) => lower.endsWith(ext));
+    return [".pdf", ".docx", ".pptx", ".xlsx", ".txt", ".md"].some((ext) =>
+      lower.endsWith(ext),
+    );
   }
 
   private async ingestLocalFile(fullPath: string, relativePath: string): Promise<void> {
@@ -73,7 +155,13 @@ export class SyncService {
       .get(driveItemId) as { id: string; last_modified: string } | undefined;
 
     if (existing && existing.last_modified === lastModified) {
-      return;
+      // Recovery path: if a previous run inserted this doc but left it with
+      // zero chunks (e.g. parser failure that's since been fixed), re-ingest
+      // even though mtime is unchanged. Otherwise skip.
+      const chunkCount = db
+        .prepare("SELECT COUNT(*) AS c FROM chunks WHERE document_id = ?")
+        .get(existing.id) as { c: number };
+      if (chunkCount.c > 0) return;
     }
 
     const buffer = fs.readFileSync(fullPath);

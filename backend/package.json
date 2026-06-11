@@ -7,6 +7,8 @@
     "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
+    "fetch-manuals": "node scripts/fetchEquipmentManuals.js",
+    "build-equipment-kb": "ts-node scripts/buildEquipmentKnowledgeBase.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -25,12 +27,16 @@
     "isomorphic-fetch": "^3.0.0",
     "mammoth": "^1.11.0",
     "msal-node": "^0.0.1-security",
+    "officeparser": "^7.2.1",
     "pdf-parse": "^2.4.5",
     "ts-node-dev": "^2.0.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.13",
-    "@types/cors": "^2.8.19"
+    "@types/cors": "^2.8.19",
+    "cheerio": "^1.2.0",
+    "ts-node": "^10.9.2"
   }
 }

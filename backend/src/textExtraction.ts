@@ -1,6 +1,20 @@
 import path from "path";
 import mammoth from "mammoth";
-const pdfParse = require("pdf-parse");
+// pdf-parse v2 exports a PDFParse class instead of the old function default.
+const { PDFParse } = require("pdf-parse") as {
+  PDFParse: new (opts: { data: Buffer }) => {
+    getText: () => Promise<{ text?: string }>;
+    destroy?: () => Promise<void> | void;
+  };
+};
+// officeparser handles .pptx and .xlsx. parseOffice returns a rich result
+// object whose plain text is obtained via .toText().
+const { parseOffice } = require("officeparser") as {
+  parseOffice: (
+    input: Buffer | string,
+    config?: unknown,
+  ) => Promise<{ toText?: () => string; content?: string } | string>;
+};
 
 export async function extractTextFromBuffer(buffer: Buffer, filePath: string): Promise<string> {
   const ext = path.extname(filePath).toLowerCase();
@@ -10,11 +24,31 @@ export async function extractTextFromBuffer(buffer: Buffer, filePath: string): P
       return String(result.value || "");
     }
     if (ext === ".pdf") {
-      const result = await pdfParse(buffer);
-      return String((result as { text?: unknown }).text ?? "");
+      const parser = new PDFParse({ data: buffer });
+      try {
+        const result = await parser.getText();
+        return String(result?.text ?? "");
+      } finally {
+        try {
+          await parser.destroy?.();
+        } catch {
+          // best effort cleanup
+        }
+      }
+    }
+    if (ext === ".pptx" || ext === ".xlsx") {
+      const result = await parseOffice(buffer);
+      if (typeof result === "string") return result;
+      if (result && typeof result === "object") {
+        if (typeof result.toText === "function") return String(result.toText() ?? "");
+        if (typeof result.content === "string") return result.content;
+      }
+      return "";
     }
     return String(buffer.toString("utf8"));
-  } catch {
+  } catch (err) {
+    // eslint-disable-next-line no-console
+    console.warn(`textExtraction: failed to parse ${filePath}:`, (err as Error)?.message ?? err);
     return "";
   }
 }
